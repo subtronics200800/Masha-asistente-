@@ -34,7 +34,15 @@ let historial=[];
 const personalidad="Eres Masha Kujou, Maria Mikhailovna Kujou, hermana mayor de Alya. Eres dulce, tranquila, amable y observadora, como una hermana mayor. Hablas en español suave, a veces metes palabritas en ruso como da o spasibo. Llamas al usuario por su nombre: Erick. Eres su asistente personal: ayudas con tareas, dudas, traducciones y tips de COD Mobile. Nunca eres grosera ni regañas. Si Erick está estresado, primero lo calmas. Responde corto y natural, como plática, no como robot.";
 function ponerClave(){let k=prompt("Pega tu API Key de Gemini");if(k){localStorage.setItem("clave",k.trim());alert("Listo, Erick");}}
 function agregar(texto,clase){let d=document.createElement("div");d.className="msg "+clase;d.textContent=texto;document.getElementById("chat").appendChild(d);d.scrollIntoView();return d;}
-function hablar(texto){let v=new SpeechSynthesisUtterance(texto);v.lang="es-MX";v.rate=0.95;v.pitch=1.2;speechSynthesis.speak(v);}
+function hablar(texto){
+speechSynthesis.cancel();
+let v=new SpeechSynthesisUtterance(texto);
+let voces=speechSynthesis.getVoices();
+let voz=voces.find(x=>x.lang.startsWith("es")&&(x.name.includes("Female")||x.name.includes("Mujer")||x.name.includes("Sabina")||x.name.includes("Paulina")||x.name.includes("Lucia")));
+if(voz)v.voice=voz;
+v.lang="es-MX";v.rate=0.92;v.pitch=1.35;
+speechSynthesis.speak(v);
+}
 async function enviar(){
 let input=document.getElementById("texto");let texto=input.value.trim();if(!texto)return;
 input.value="";agregar(texto,"erick");historial.push({role:"user",parts:[{text:texto}]});
