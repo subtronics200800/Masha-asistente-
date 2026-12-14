@@ -45,11 +45,9 @@ let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemin
 method:"POST",headers:{"Content-Type":"application/json"},
 body:JSON.stringify({system_instruction:{parts:[{text:personalidad}]},contents:historial})});
 let datos=await r.json();
+if(datos.error){throw new Error(datos.error.message);}
 let respuesta=datos.candidates[0].content.parts[0].text;
-document.getElementById("chat").lastChild.textContent=respuesta;
-historial.push({role:"model",parts:[{text:respuesta}]});hablar(respuesta);
-}catch(e){document.getElementById("chat").lastChild.textContent="Ay, Erick, algo salió mal. Revisa tu API Key o tu internet.";}
-}
+document.getElementById("chat").lastChild.textContent="Ay, Erick, algo salió mal: "+e.message;}
 function escuchar(){
 let rec=new (window.SpeechRecognition||window.webkitSpeechRecognition)();
 rec.lang="es-MX";rec.onresult=e=>{document.getElementById("texto").value=e.results[0][0].transcript;enviar();};rec.start();
