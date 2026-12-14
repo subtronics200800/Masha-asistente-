@@ -42,7 +42,7 @@ let clave=localStorage.getItem("clave");
 if(!clave){agregar("Erick, primero pon tu API Key con el botón de arriba","masha");return;}
 let pensando=agregar("Masha está pensando...","masha");
 try{
-let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+clave,{
+let r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key="+clave,{
 method:"POST",headers:{"Content-Type":"application/json"},
 body:JSON.stringify({system_instruction:{parts:[{text:personalidad}]},contents:historial})});
 let datos=await r.json();
